@@ -35,8 +35,7 @@ public class TicketController {
         this.vista = new TicketVista();
 
         Ticket ticket = new Ticket(adopcion);
-        String textoTicket = ticket.generarTexto(); // Este método lo crearemos abajo
-
+        String textoTicket = ticket.generarTexto();
         vista.getAreaTicket().setText(textoTicket);
         vista.setVisible(true);
         vista.toFront();

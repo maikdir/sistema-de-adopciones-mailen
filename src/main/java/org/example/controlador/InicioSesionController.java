@@ -38,7 +38,7 @@ public class InicioSesionController {
 
         });
 
-        // Botón Registrarse → abrir RegistroEmpleadoView
+
         loginView.getBotonRegistrarse().addActionListener(e -> {
             loginView.dispose();
             new RegistroController(new RegistroVista());

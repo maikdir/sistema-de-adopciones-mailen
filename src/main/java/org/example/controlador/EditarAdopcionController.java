@@ -53,21 +53,21 @@ public class EditarAdopcionController {
         }
 
         try {
-            // 1. Actualizar dirección del adoptante
+            // Actualizar dirección del adoptante
             Adoptante adoptante = adoptanteDAO.buscarAdoptantePorId(adopcion.getAdoptanteId());
             adoptante.setDireccion(nuevaDireccion);
             adoptanteDAO.actualizarAdoptante(adoptante);
 
-            // 2. Liberar mascota anterior
+            // Liberar mascota anterior
             Mascota mascotaAnterior = mascotaDAO.buscarMascotaPorId(adopcion.getMascotaId());
             mascotaAnterior.setDisponible(true);
             mascotaDAO.actualizar(mascotaAnterior);
 
-            // 3. Marcar nueva mascota como no disponible
+            // Marcar nueva mascota como no disponible
             nuevaMascota.setDisponible(false);
             mascotaDAO.actualizar(nuevaMascota);
 
-            // 4. Actualizar adopción con nueva mascota
+            //Actualizar adopción con nueva mascota
             adopcionDAO.actualizarMascotaAdopcion(adopcion.getId(), nuevaMascota.getId());
 
             JOptionPane.showMessageDialog(vista, "Adopción actualizada correctamente.");
