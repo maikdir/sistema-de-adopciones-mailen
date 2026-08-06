@@ -44,29 +44,23 @@ public abstract class Adopcion implements AdopcionI {
 
     public List<String> getPasosAdopcion() {
         List<String> pasos = new ArrayList<>();
-        pasos.add("Datos del responsable de la adopción:");
-        pasos.add("- Nombre: " + adoptante.getNombre());
-        pasos.add("- Edad: " + adoptante.getEdad());
-        pasos.add("- Dirección: " + adoptante.getDireccion());
-
-        pasos.add("Mascota adoptada: " + mascota.getNombreMascota());
 
         if (mascota.getCuidadosEspecie() != null && !mascota.getCuidadosEspecie().isBlank()) {
-            pasos.add("Recomendaciones personales: " + mascota.getCuidadosEspecie());
+            pasos.add("- " + mascota.getCuidadosEspecie());
         }
 
         switch (mascota.getEspecie()) {
             case PERRO:
-                pasos.add("Recomendación veterinaria: Proporcionar la vacuna antirrábica y desparasitar.");
+                pasos.add("- Proporcionar la vacuna antirrábica y desparasitar.");
                 break;
             case GATO:
-                pasos.add("Recomendación veterinaria: Control de pulgas y revisión dental.");
+                pasos.add("- Control de pulgas y revisión dental.");
                 break;
             case CONEJO:
-                pasos.add("Recomendación veterinaria: Mantener jaula limpia y alimentación rica en fibra.");
+                pasos.add("- Mantener jaula limpia y alimentación rica en fibra.");
                 break;
             default:
-                pasos.add("Recomendación veterinaria: Cuidado estándar para mascotas.");
+                pasos.add("- Cuidado estándar para mascotas.");
                 break;
         }
 

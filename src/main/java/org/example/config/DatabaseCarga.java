@@ -22,8 +22,9 @@ public class DatabaseCarga {
 
             stmt.execute("CREATE TABLE IF NOT EXISTS adoptante (" +
                     "id IDENTITY PRIMARY KEY, " +
+                    "dni VARCHAR(15), "+
                     "nombre VARCHAR(100), " +
-                    "edad INT, " +
+                    "fechaNacimiento DATE," +
                     "direccion VARCHAR(100))");
 
             stmt.execute("CREATE TABLE IF NOT EXISTS mascota (" +
@@ -31,13 +32,25 @@ public class DatabaseCarga {
                     "nombre VARCHAR(100), " +
                     "especie VARCHAR(50), " +
                     "fechaNacimiento DATE, " +
-                    "peso DOUBLE)");
+                    "peso DOUBLE," +
+                    "disponible BOOLEAN, " +
+                    "cuidadosEspecie VARCHAR(255))");
 
             stmt.execute("CREATE TABLE IF NOT EXISTS adopcion (" +
                     "id IDENTITY PRIMARY KEY, " +
-                    "nombre_mascota VARCHAR(100), " +
-                    "nombre_adoptante VARCHAR(100), " +
-                    "nombre_empleado VARCHAR(100))");
+                    "adoptante_id INT, " +
+                    "mascota_id INT, " +
+                    "empleado_id INT, " +
+                    "fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
+                    "FOREIGN KEY (adoptante_id) REFERENCES adoptante(id), " +
+                    "FOREIGN KEY (mascota_id) REFERENCES mascota(id), " +
+                    "FOREIGN KEY (empleado_id) REFERENCES empleado(id))");
+
+
+
+            stmt.execute("INSERT INTO empleado (nombre, usuario, contrasena) " +
+                    "SELECT 'Mailen', 'mailen', '123' " +
+                    "WHERE NOT EXISTS (SELECT 1 FROM empleado WHERE usuario = 'mailen')");
 
             System.out.println("Tablas creadas correctamente");
 
@@ -45,5 +58,7 @@ public class DatabaseCarga {
            throw new RuntimeException("Error creating database");
         }
         }
+
+
     }
 

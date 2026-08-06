@@ -1,5 +1,7 @@
 package org.example.controlador;
 
+import org.example.dao.AdopcionDAO;
+import org.example.dao.AdopcionDaoImpl;
 import org.example.modelo.Adopcion;
 import org.example.modelo.Ticket;
 import org.example.vista.TicketVista;
@@ -11,6 +13,22 @@ import java.awt.event.ActionListener;
 public class TicketController {
     private TicketVista vista;
     private Adopcion adopcion;
+
+    public TicketController(int adopcionId) {
+        AdopcionDAO adopcionDAO = new AdopcionDaoImpl();
+
+        Adopcion adopcion = adopcionDAO.buscarAdopcionPorId(adopcionId);
+
+        if (adopcion == null) {
+            JOptionPane.showMessageDialog(null, "No se encontró la adopción.");
+            return;
+        }
+
+        Ticket ticket = new Ticket(adopcion);
+        TicketVista vista = new TicketVista();
+        vista.getAreaTicket().setText(ticket.generarTexto());
+        vista.setVisible(true);
+    }
 
     public TicketController(Adopcion adopcion) {
         this.adopcion = adopcion;

@@ -1,6 +1,4 @@
 package org.example.modelo;
-
-import org.example.contenedor.ContenidoI;
 import org.example.factory.AdopcionConejoFactory;
 import org.example.factory.AdopcionFactory;
 import org.example.factory.AdopcionGatoFactory;
@@ -8,7 +6,8 @@ import org.example.factory.AdopcionPerroFactory;
 
 import java.util.List;
 
-public class Mascota implements MascotaI, ContenidoI, Comparable<Mascota> {
+public class Mascota implements MascotaI{
+    private int id;
     private String nombreMascota;
     private String fechaDeNacimiento;
     private double peso;
@@ -20,7 +19,8 @@ public class Mascota implements MascotaI, ContenidoI, Comparable<Mascota> {
     private AdopcionFactory adopcionFactory;
 
 
-    public Mascota(String unNombreMascota, String unaFechaDeNacimiento, double unPeso, Especie unaEspecie) {
+    public Mascota(int id, String unNombreMascota, String unaFechaDeNacimiento, double unPeso, Especie unaEspecie) {
+        this.id = id;
         this.nombreMascota = unNombreMascota;
         this.fechaDeNacimiento = unaFechaDeNacimiento;
         this.peso = unPeso;
@@ -30,7 +30,13 @@ public class Mascota implements MascotaI, ContenidoI, Comparable<Mascota> {
         asignarFactory();
 
     }
-
+    public Mascota(String nombre, String fechaNacimiento, double peso, Especie especie) {
+        this.nombreMascota = nombre;
+        this.fechaDeNacimiento = fechaNacimiento;
+        this.peso = peso;
+        this.especie = especie;
+        asignarFactory();
+    }
     public Mascota (String nombre){
         this.nombreMascota = nombre;
     }
@@ -60,7 +66,8 @@ public class Mascota implements MascotaI, ContenidoI, Comparable<Mascota> {
         }
     }
     public EstadoI getEstado() {return estado;}
-
+    public int getId() {return id;
+    }
 @Override
 public void cambiarEstado(EstadoI nuevoEstado) {
     this.estado = nuevoEstado;
@@ -89,21 +96,6 @@ public void mostrarEstado(){
     System.out.println("Quiere jugar?" + (quiereJugar() ? "Yes" : "No"));
 }
 
-    @Override
-    public boolean esMascota() {
-        return true;
-    }
-
-    @Override
-    public boolean esElemento() {
-        return false;
-    }
-
-    @Override
-    public int compareTo(Mascota otraMascota) {
-        return this.nombreMascota.compareToIgnoreCase(otraMascota.nombreMascota);
-    }
-
     private void asignarFactory(){
         switch (this.especie){
             case PERRO -> this.adopcionFactory = new AdopcionPerroFactory();
@@ -115,6 +107,9 @@ public void mostrarEstado(){
 
     public Adopcion crearAdopcion(Adoptante adoptante, Empleado empleado){
         return adopcionFactory.crearAdopcion(adoptante, this, empleado);
+    }
+    public double getTemperatura() {
+        return temperatura;
     }
 
     @Override

@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface AdopcionDAO {
     void guardarAdopcion(Adopcion adopcion);
-    List<Adopcion> obtenerAdopciones();
+    void eliminarAdopcion(int id);
+    void actualizarMascotaAdopcion(int adopcionId, int nuevaMascotaId);
+    Adopcion buscarAdopcionPorId(int id);
 
 }

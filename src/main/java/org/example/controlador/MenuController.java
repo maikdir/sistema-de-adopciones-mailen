@@ -18,6 +18,10 @@ public class MenuController {
             new AdopcionController(new AdopcionVista());
         });
 
+        vistaMenu.getBotonHistorial().addActionListener(e -> {
+            new HistorialAdopcionController();
+        });
+
         vistaMenu.getBotonCerrarSesion().addActionListener(e->{
             EmpleadoLogueado.getInstance().cerrarSesion();
             new InicioSesionController(new InicioSesionVista());

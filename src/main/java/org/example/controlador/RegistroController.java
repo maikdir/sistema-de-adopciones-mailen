@@ -29,7 +29,7 @@ public class RegistroController {
                 return;
             }
 
-            Empleado nuevoEmpleado = new Empleado(nombre, usuario, contrasena);
+            Empleado nuevoEmpleado = new Empleado( nombre, usuario, contrasena);
             empleadoDAO.guardar(nuevoEmpleado);
 
             JOptionPane.showMessageDialog(vistaRegistro, "Empleado registrado con éxito.");

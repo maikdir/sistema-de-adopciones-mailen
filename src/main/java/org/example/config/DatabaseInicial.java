@@ -1,8 +1,7 @@
 package org.example.config;
 
 import org.example.modelo.Especie;
-import org.example.modelo.Mascota;
-import org.example.modelo.Adoptante;
+
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,11 +10,11 @@ import java.sql.SQLException;
 public class DatabaseInicial {
     public static void cargarDatosIniciales(Connection connection) {
         cargarMascotas(connection);
-        cargarAdoptantes(connection);
     }
 
     private static void cargarMascotas(Connection connection) {
-        String sql = "INSERT INTO mascota (nombre, fechaNacimiento, peso, especie, disponible, cuidadosEspecie) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO mascota (nombre, fechaNacimiento, peso, especie, disponible, cuidadosEspecie) " +
+                "SELECT ?, ?, ?, ?, ?, ? " + "WHERE NOT EXISTS (SELECT 1 FROM mascota WHERE nombre = ?)";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             Object[][] mascotas = {
@@ -37,6 +36,9 @@ public class DatabaseInicial {
                 stmt.setString(4, ((Especie) m[3]).name());
                 stmt.setBoolean(5, (Boolean) m[4]);
                 stmt.setString(6, (String) m[5]);
+
+                stmt.setString(7, (String) m[0]);
+
                 stmt.executeUpdate();
             }
 
@@ -45,31 +47,4 @@ public class DatabaseInicial {
         }
     }
 
-    private static void cargarAdoptantes(Connection connection) {
-        String sql = "INSERT INTO adoptante (nombre, edad, direccion) VALUES (?, ?, ?)";
-
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            Object[][] adoptantes = {
-                    {"Valentina Ruiz", 25, "Calle 123"},
-                    {"Martín Gómez", 30, "Avenida Libertad 456"},
-                    {"Lucía Fernández", 22, "Barrio Norte 789"},
-                    {"Joaquín Díaz", 27, "San Martín 345"},
-                    {"María López", 29, "Mitre 123"},
-                    {"Andrés Ramírez", 35, "Belgrano 678"},
-                    {"Florencia Pérez", 21, "Corrientes 890"},
-                    {"Lucas Torres", 24, "Sarmiento 234"},
-                    {"Ana Gutiérrez", 28, "Lavalle 456"}
-            };
-
-            for (Object[] a : adoptantes) {
-                stmt.setString(1, (String) a[0]);
-                stmt.setInt(2, (Integer) a[1]);
-                stmt.setString(3, (String) a[2]);
-                stmt.executeUpdate();
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Error al insertar adoptantes: " + e.getMessage());
-        }
-    }
 }

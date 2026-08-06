@@ -14,29 +14,44 @@ public class AdoptanteDAOImpl implements AdoptanteDAO {
     public AdoptanteDAOImpl() {
         this.connection = Database.getConnection();
     }
+
     @Override
     public void guardarAdoptante(Adoptante adoptante) {
-        String sql = "INSERT INTO adoptante (nombre, edad, direccion) VALUES (?, ?, ?)";
-        try(PreparedStatement stmt= connection.prepareStatement(sql)){
-            stmt.setString(1, adoptante.getNombre());
-            stmt.setInt(2, adoptante.getEdad());
-            stmt.setString(3, adoptante.getDireccion());
+        String sql = "INSERT INTO adoptante (dni, nombre, fechaNacimiento, direccion) VALUES (?, ?, ?, ?)";
+
+        try(PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            stmt.setString(1, adoptante.getDni());
+            stmt.setString(2, adoptante.getNombre());
+            stmt.setDate(3, java.sql.Date.valueOf(adoptante.getFechaNacimiento()));
+            stmt.setString(4, adoptante.getDireccion());
             stmt.executeUpdate();
+
+            ResultSet rs = stmt.getGeneratedKeys();
+
+            if (rs.next()) {
+                adoptante.setId(rs.getInt(1));
+            }
+
         }catch (SQLException e){
             throw new RuntimeException("Error al guardar adoptante", e);
         }
     }
 
     @Override
-    public Adoptante buscarAdoptantePorNombre(String nombre) {
-        String sql = "select * from adoptante where nombre = ?";
+    public Adoptante buscarAdoptantePorDni(String dni) {
+        String sql = "select * from adoptante where dni = ?";
+
         try(PreparedStatement stmt= connection.prepareStatement(sql)){
-            stmt.setString(1, nombre);
+            stmt.setString(1, dni);
+
             ResultSet res= stmt.executeQuery();
+
             if(res.next()){
                 return new Adoptante(
+                        res.getInt("id"),
+                        res.getString("dni"),
                         res.getString("nombre"),
-                        res.getInt("edad"),
+                        res.getDate("fechaNacimiento").toLocalDate(),
                         res.getString("direccion")
                 );
             }
@@ -47,21 +62,42 @@ public class AdoptanteDAOImpl implements AdoptanteDAO {
     }
 
     @Override
-    public List<Adoptante> listarAdoptantes() {
-        List<Adoptante> adoptantes = new ArrayList<>();
-        String sql = "select * from adoptante";
-        try(Statement stmt = connection.createStatement();
-        ResultSet res = stmt.executeQuery(sql)){
-            while (res.next()){
-                adoptantes.add(new Adoptante(
-                        res.getString("nombre"),
-                        res.getInt("edad"),
-                        res.getString("direccion")
-                ));
-            }
-        }catch (SQLException e){
-            throw new RuntimeException("Error al listar adoptantes", e);
+    public void actualizarAdoptante(Adoptante adoptante) {
+        String sql = "UPDATE adoptante SET direccion = ? WHERE id = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, adoptante.getDireccion());
+            stmt.setInt(2, adoptante.getId());
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al actualizar adoptante", e);
         }
-        return adoptantes;
+    }
+
+
+    @Override
+    public Adoptante buscarAdoptantePorId(int id) {
+        String sql = "SELECT * FROM adoptante WHERE id = ?";
+
+        try(PreparedStatement stmt = connection.prepareStatement(sql)){
+            stmt.setInt(1, id);
+
+            ResultSet res = stmt.executeQuery();
+
+            if(res.next()){
+                return new Adoptante(
+                        res.getInt("id"),
+                        res.getString("dni"),
+                        res.getString("nombre"),
+                        res.getDate("fechaNacimiento").toLocalDate(),
+                        res.getString("direccion")
+                );
+            }
+        } catch(SQLException e){
+            throw new RuntimeException("Error al buscar adoptante", e);
+        }
+        return null;
     }
 }

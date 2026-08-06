@@ -7,6 +7,7 @@ public class MenuVista extends JFrame {
     private JButton botonRegistrarAdopcion;
     private JButton botonCerrarSesion;
     private JLabel etiquetaBienvenida;
+    private JButton botonHistorial;
 
     public MenuVista(String nombreEmpleado) {
         setTitle("Menu Principal");
@@ -24,6 +25,12 @@ public class MenuVista extends JFrame {
         add(Box.createRigidArea(new Dimension(10, 10)));
         add(botonRegistrarAdopcion);
 
+        botonHistorial = new JButton("Historial Adopciones");
+        botonHistorial.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        add(Box.createRigidArea(new Dimension(10,10)));
+        add(botonHistorial);
+
         botonCerrarSesion = new JButton("Cerrar Sesion");
         botonCerrarSesion.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(Box.createRigidArea(new Dimension(10, 10)));
@@ -36,4 +43,5 @@ public class MenuVista extends JFrame {
     public JButton getBotonCerrarSesion() {
         return botonCerrarSesion;
     }
+    public JButton getBotonHistorial() {return botonHistorial;}
 }

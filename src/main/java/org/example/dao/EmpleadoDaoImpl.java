@@ -36,7 +36,12 @@ public class EmpleadoDaoImpl implements EmpleadoDAO{
             stmt.setString(1, usuario);
             ResultSet res = stmt.executeQuery();
             if (res.next()) {
-                return new Empleado(res.getString("nombre"), res.getString("usuario"), res.getString("password"));
+                return new Empleado(
+                        res.getInt("id"),
+                        res.getString("nombre"),
+                        res.getString("usuario"),
+                        res.getString("contrasena")
+                );
             }
         } catch (SQLException e){
                 throw new RuntimeException("Error al buscar empleado" , e);
@@ -50,13 +55,20 @@ public class EmpleadoDaoImpl implements EmpleadoDAO{
         String sql = "SELECT * FROM empleado";
         try(Statement stmt = connection.createStatement();
             ResultSet res = stmt.executeQuery(sql)){
-            while(res.next()){
-                lista.add(new Empleado (res.getString("nombre"),  res.getString("usuario"), res.getString("password")));
+            while (res.next()) {
+                lista.add(
+                        new Empleado(
+                                res.getInt("id"),
+                                res.getString("nombre"),
+                                res.getString("usuario"),
+                                res.getString("contrasena")
+                        )
+                );
             }
         }catch(SQLException e){
             throw new RuntimeException("Error al obtener todos los empleados", e);
         }
-        return List.of();
+        return lista;
     }
 
     @Override
@@ -69,6 +81,7 @@ public class EmpleadoDaoImpl implements EmpleadoDAO{
 
             if (res.next()){
                 return new Empleado(
+                        res.getInt("id"),
                         res.getString("nombre"),
                         res.getString("usuario"),
                         res.getString("contrasena")
